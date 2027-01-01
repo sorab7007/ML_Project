@@ -1,5 +1,7 @@
 import os
 import sys
+
+from src.components.data_transformation import DataTransformation
 from src.exception import CustomException
 from src.logger import logging
 import pandas as pd
@@ -45,9 +47,9 @@ if __name__=="__main__":
     obj.initiate_data_ingestion()
 
 
-    # train_data,test_data = obj.initiate_data_ingestion()
-    # data_transformation = data_transformation()
-    # train_arr,test_arr = data_transformation.initiate_data_transformation(train_data,test_data)
+    train_data,test_data = obj.initiate_data_ingestion()
+    data_transformation = DataTransformation()
+    train_arr, test_arr = data_transformation.initiate_transformation(train_data, test_data)
 
     # model_trainer = Model_Trainer()
     # print(model_trainer.innitiate_model_trainer(train_arr,test_arr))
